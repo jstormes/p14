@@ -1,0 +1,19 @@
+# run: 2026-11-11T19:06:27-06:00
+# cmdline: BOOT_IMAGE=/boot/vmlinuz-7.0.0-43-generic root=UUID=942786cd-c289-4351-b411-587d9de8c26d ro quiet splash amdgpu.gttsize=49152 ttm.pages_limit=12582912 ttm.page_pool_size=12582912 amd_iommu=off crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M
+# iommu_groups: 0
+# dpm: auto  governor: powersave  platform_profile: balanced
+# bios: R2XET43W (1.23 )
+# tb458: version: 458 (7a57bed)
+# tb0781: version: 0.1.0-dev (build 10819, commit 8e9dcfeb)
+# tb080: version: 0.1.0-dev (build 11001, commit 629d2f7b4)
+arm	round	rep	prompt_n	pp_tps	tg_tps	draft_accept_pct
+# load tb458 round 1: free order-10 blocks before load = 19310
+tb458	1	1	18038	412.74	21.473	68.8
+tb458	1	2	18039	409.59	17.654	52.6
+# load tb0781 round 1: free order-10 blocks before load = 19026
+tb0781	1	1	18041	120.67	14.653	65.3
+tb0781	1	2	18042	120.55	13.229	60.9
+# load tb080 round 1: free order-10 blocks before load = 19138
+tb080	1	1	18039	131.61	10.783	64.1
+tb080	1	2	18042	128.87	9.663	52.9
+# load tb0781 round 2: free order-10 blocks before load = 18882

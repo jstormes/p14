@@ -3,6 +3,10 @@
 > **Setting up a new laptop? Start with [Build sheet — new machine, from scratch](#build-sheet--new-machine-from-scratch) below.**
 > It is the whole working configuration in ten steps. Everything after it is the research
 > record explaining *why* each step is there.
+>
+> **2026-11-11:** serving moved to Lemonade on toolbox **v0.8.0 with `GGML_VK_MM_XL=0`** — ~660 t/s
+> prefill vs ~420 below. Without that variable the new toolboxes are 3–5× *slower* on gfx1150.
+> See [TOOLBOX-MM-XL.md](TOOLBOX-MM-XL.md).
 
 ---
 

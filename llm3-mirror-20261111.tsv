@@ -1,0 +1,8 @@
+# 2026-11-11T19:38:51-06:00 tb0781-sys bin=/opt/llama/strix-toolbox-0.7.8.1/vulkan/bin/llama-server lib=/opt/llama/strix-toolbox-0.7.8.1/vulkan/bin icd=<system> dpm=auto
+# tb0781-sys loaded: gtt=46426MiB vram=928MiB
+tb0781-sys	1	18039	206.21	13.462	47.4
+tb0781-sys	2	18040	162.22	13.550	54.7
+# 2026-11-11T19:43:48-06:00 tb458-sys bin=/opt/llama/strix-toolbox/vulkan/bin/llama-server lib=/opt/llama/strix-toolbox/vulkan/bin icd=<system> dpm=auto
+# tb458-sys loaded: gtt=45399MiB vram=752MiB
+tb458-sys	1	18039	387.14	18.164	53.1
+tb458-sys	2	18035	386.08	17.592	51.5

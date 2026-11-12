@@ -1,0 +1,12 @@
+# 2026-11-11T19:25:07-06:00 tb0781-lmnone bin=/opt/llama/strix-toolbox-0.7.8.1/vulkan/llama-server env=[] load=-lm none ub=1024 extra=[]
+# tb0781-lmnone loaded: gtt=42199MiB vram=940MiB rss=226MiB
+tb0781-lmnone	1	18041	123.86	10.289	61.2
+# 2026-11-11T19:29:54-06:00 tb0781-olddrv bin=/opt/llama/strix-toolbox-0.7.8.1/vulkan/bin/llama-server env=[VK_ICD_FILENAMES=/opt/llama/strix-toolbox/vulkan/driver/radeon_icd.x86_64.json VK_DRIVER_FILES=/opt/llama/strix-toolbox/vulkan/driver/radeon_icd.x86_64.json LD_LIBRARY_PATH=/opt/llama/strix-toolbox/vulkan/driver:/opt/llama/strix-toolbox-0.7.8.1/vulkan/bin GGML_VK_MMID_ROWLISTS=1 GGML_VK_MMID_SMALLN=1 GGML_VK_MMID_BM64=1 GGML_VK_MMID_WAVE32=1 GGML_VK_MMID_F16B=1 GGML_VK_MMID_M128=1 GGML_VK_FA_WAVE32=0] load=--no-mmap ub=1024 extra=[]
+# tb0781-olddrv loaded: gtt=42209MiB vram=946MiB rss=247MiB
+tb0781-olddrv	1	18040	121.05	9.830	58.8
+# 2026-11-11T19:35:19-06:00 prof-tb458 bin=/opt/llama/strix-toolbox/vulkan/llama-server env=[GGML_VK_PERF_LOGGER=1 GGML_VK_PERF_LOGGER_FREQUENCY=1] load=--no-mmap ub=1024 extra=[]
+# prof-tb458 loaded: gtt=41607MiB vram=947MiB rss=219MiB
+# 2026-11-11T19:36:22-06:00 prof-tb0781 bin=/opt/llama/strix-toolbox-0.7.8.1/vulkan/llama-server env=[GGML_VK_PERF_LOGGER=1 GGML_VK_PERF_LOGGER_FREQUENCY=1] load=--no-mmap ub=1024 extra=[]
+# prof-tb0781 loaded: gtt=42200MiB vram=946MiB rss=227MiB
+# 2026-11-11T19:53:16-06:00 prof-tb0781 bin=/opt/llama/strix-toolbox-0.7.8.1/vulkan/llama-server env=[GGML_VK_PERF_LOGGER=1 GGML_VK_PERF_LOGGER_FREQUENCY=1] load=--no-mmap ub=1024 extra=[]
+# prof-tb0781 loaded: gtt=42209MiB vram=931MiB rss=227MiB

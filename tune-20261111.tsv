@@ -1,0 +1,40 @@
+# 2026-11-11T19:56:59-06:00 tb0781-xl0 bin=/opt/llama/strix-toolbox-0.7.8.1/vulkan/llama-server env=[GGML_VK_MM_XL=0] load=--no-mmap ub=1024 extra=[]
+# tb0781-xl0 loaded: gtt=42214MiB vram=930MiB rss=226MiB
+tb0781-xl0	1	18039	590.05	17.521	49.0
+tb0781-xl0	2	18038	586.67	20.291	65.8
+# 2026-11-11T19:58:57-06:00 tb0781-xl0-split0 bin=/opt/llama/strix-toolbox-0.7.8.1/vulkan/llama-server env=[GGML_VK_MM_XL=0 GGML_VK_MMV_SPLIT_COLS=0] load=--no-mmap ub=1024 extra=[]
+# tb0781-xl0-split0 loaded: gtt=42213MiB vram=930MiB rss=227MiB
+tb0781-xl0-split0	1	18040	586.80	17.689	50.0
+tb0781-xl0-split0	2	18042	585.87	18.397	54.4
+# 2026-11-11T20:00:57-06:00 tb080-xl0-split0 bin=/opt/llama/strix-toolbox-0.8.0/vulkan/llama-server env=[GGML_VK_MM_XL=0 GGML_VK_MMV_SPLIT_COLS=0] load=--no-mmap ub=1024 extra=[]
+# tb080-xl0-split0 loaded: gtt=41797MiB vram=742MiB rss=234MiB
+tb080-xl0-split0	1	18037	623.44	20.445	65.5
+tb080-xl0-split0	2	18037	621.98	20.490	65.7
+# 2026-11-11T20:03:03-06:00 tb458-ctl bin=/opt/llama/strix-toolbox/vulkan/llama-server env=[] load=--no-mmap ub=1024 extra=[]
+# tb458-ctl loaded: gtt=41602MiB vram=930MiB rss=219MiB
+tb458-ctl	1	18039	420.46	19.134	55.3
+tb458-ctl	2	18041	419.92	19.759	60.3
+# 2026-11-11T20:05:38-06:00 tb080-xl0 bin=/opt/llama/strix-toolbox-0.8.0/vulkan/llama-server env=[GGML_VK_MM_XL=0] load=--no-mmap ub=1024 extra=[]
+# tb080-xl0 loaded: gtt=41797MiB vram=742MiB rss=234MiB
+tb080-xl0	1	18041	622.42	19.852	62.2
+tb080-xl0	2	18038	620.77	21.508	72.2
+# 2026-11-11T20:07:29-06:00 tb080-xl0-nmax1 bin=/opt/llama/strix-toolbox-0.8.0/vulkan/llama-server env=[GGML_VK_MM_XL=0] load=--no-mmap ub=1024 extra=[--spec-draft-n-max 1]
+# tb080-xl0-nmax1 loaded: gtt=41733MiB vram=742MiB rss=234MiB
+tb080-xl0-nmax1	1	18040	623.76	20.612	70.2
+tb080-xl0-nmax1	2	18039	621.38	19.047	60.0
+# 2026-11-11T20:09:22-06:00 tb080-xl0-ub2048 bin=/opt/llama/strix-toolbox-0.8.0/vulkan/llama-server env=[GGML_VK_MM_XL=0] load=--no-mmap ub=2048 extra=[]
+# tb080-xl0-ub2048 loaded: gtt=44085MiB vram=742MiB rss=305MiB
+tb080-xl0-ub2048	1	18041	665.22	18.575	55.3
+tb080-xl0-ub2048	2	18041	663.24	19.805	62.2
+# 2026-11-11T20:14:04-06:00 tb080-xl0-ub2048-r2 bin=/opt/llama/strix-toolbox-0.8.0/vulkan/llama-server env=[GGML_VK_MM_XL=0] load=--no-mmap ub=2048 extra=[]
+# tb080-xl0-ub2048-r2 loaded: gtt=44086MiB vram=748MiB rss=305MiB
+tb080-xl0-ub2048-r2	1	18040	689.44	18.070	52.4
+tb080-xl0-ub2048-r2	2	18042	676.87	17.909	50.0
+# 2026-11-11T20:15:51-06:00 tb080-xl0-ub4096 bin=/opt/llama/strix-toolbox-0.8.0/vulkan/llama-server env=[GGML_VK_MM_XL=0] load=--no-mmap ub=4096 extra=[]
+# tb080-xl0-ub4096 loaded: gtt=48679MiB vram=742MiB rss=445MiB
+tb080-xl0-ub4096	1	18042	679.95	17.916	51.1
+tb080-xl0-ub4096	2	18040	678.00	19.466	61.5
+# 2026-11-11T20:17:39-06:00 tb080-xl0-ub2048-fawave bin=/opt/llama/strix-toolbox-0.8.0/vulkan/llama-server env=[GGML_VK_MM_XL=0 GGML_VK_FA_WAVE32=1] load=--no-mmap ub=2048 extra=[]
+# tb080-xl0-ub2048-fawave loaded: gtt=43992MiB vram=751MiB rss=305MiB
+tb080-xl0-ub2048-fawave	1	18042	665.74	18.060	51.2
+tb080-xl0-ub2048-fawave	2	18040	663.54	18.606	55.6
