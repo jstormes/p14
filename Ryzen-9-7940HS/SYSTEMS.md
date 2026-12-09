@@ -153,6 +153,41 @@ Slope ≈ **0.255 t/s per GB/s** on the 35B-A3B Q8_0 + MTP.
 The prefill law is cross-checked against this repo's own UX number:
 34.8k tokens / 97 s = 359 t/s, which lands on llm3's ~380 @8K.
 
+### Minimum CUs to saturate dual-channel DDR5 (2026-12-08)
+
+**12 CUs is proven sufficient for dual-channel DDR5-5600. Nothing below 12 has been measured, so
+12 is the floor we have shown, not necessarily the true minimum.** All figures are for
+`Qwen3.6-35B-A3B Q8_0` + MTP:
+
+| node | CUs | BW | TG | t/s per GB/s | GB/s per CU |
+|---|---|---|---|---|---|
+| llm3 (780M) | **12** | 89.6 | 23.0 | 0.257 | 7.5 |
+| P14s (890M) | **16** | 89.6 | 22.6 | 0.252 | 5.6 |
+| Strix Halo (8060S) | 40 | 256 | 64.7 | 0.253 | 6.4 |
+
+- **Adding CUs on the same bus buys nothing.** The P14s has +33% CUs and generates at the same
+  speed as llm3 (see the llm3 vs P14s section of [README.md](README.md)). If 12 CUs were short of
+  saturating the bus, the 16-CU part would pull ahead. It does not.
+- **Every anchor sits on the same slope (~0.255).** llm3 has the *least* compute per GB/s of the
+  three (7.5 GB/s per CU) and still lands on the line. So 12 CUs is at or above saturation, not
+  just below it.
+- **This applies to generation only.** Prefill is compute-bound and keeps scaling with CU count
+  (law 2 above). More CUs always help prefill, even once generation has stopped gaining.
+- The 7735HS row below (12-CU RDNA 2 at DDR5-4800, 76.8 GB/s) is estimated at ~18–20 t/s, and
+  the slope predicts 76.8 × 0.255 ≈ 19.6. That is consistent with 12 CUs saturating on the older
+  architecture as well. Still never measured.
+
+**Below 12 CUs (estimate only, no data):**
+- **8 CUs (760M: 7640HS, 8640HS, 8600G):** probably still at or near saturation. Batch-1 decode
+  needs ~6 GFLOP/token (3B active parameters), a few percent of even an 8-CU part's throughput.
+  The risk is memory-level parallelism: fewer CUs means fewer requests in flight to keep the bus
+  busy. Expect ~20–23 t/s, low confidence.
+- **4 CUs (740M) and 2-CU iGPUs:** likely below saturation, with prefill at roughly a third of
+  llm3's or worse.
+
+**To find the real floor:** run the interleaved harness on an 8-CU 760M box (7640HS/8640HS) with
+DDR5-5600. If it matches llm3's ~23 t/s, the floor is ≤8 CUs.
+
 ### Ryzen 9 7950X3D, CPU-only — ruled out
 
 **There is no usable GPU.** The 7950X3D's iGPU is 2 CU of RDNA 2 (`gfx1036`,
