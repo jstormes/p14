@@ -1,0 +1,60 @@
+# run: 2026-12-08T20:06:19-06:00  model: /models/Qwen4-35B-A3B-Uncensored-Q8_0/Qwen4-35B-A3B-Uncensored-Q8_0.gguf
+# dpm: auto  platform_profile: balanced  mesa: 26.0.8-1ubuntu0.3
+# e86f02b: /home/jstormes/code/llama.cpp-qwen4/build/bin
+# master: /home/jstormes/code/llama.cpp-up-4a31d3ebe/build/bin
+# halobox: /home/jstormes/code/halobox-v1.2.0
+arm	round	test	depth	avg_tps	stddev_tps
+e86f02b	1	pp2048	0	489.39	0.79
+e86f02b	1	tg128	0	17.35	0.11
+e86f02b	1	pp2048	8192	407.91	0.17
+e86f02b	1	tg128	8192	16.64	0.05
+e86f02b	1	pp2048	32768	281.73	1.73
+e86f02b	1	tg128	32768	16.01	0.10
+e86f02b	1	mtp_p1	512	22.10	0.756
+e86f02b	1	mtp_p2	512	22.06	0.762
+e86f02b	1	mtp_p3	352	17.89	0.520
+master	1	pp2048	0	447.32	0.07
+master	1	tg128	0	17.21	0.02
+master	1	pp2048	8192	380.82	0.85
+master	1	tg128	8192	16.39	0.01
+master	1	pp2048	32768	276.28	2.21
+master	1	tg128	32768	16.10	0.04
+master	1	mtp_p1	512	22.46	0.767
+master	1	mtp_p2	512	23.26	0.794
+master	1	mtp_p3	332	16.86	0.509
+halobox	1	pp2048	0	766.56	0.47
+halobox	1	tg128	0	17.31	0.12
+halobox	1	pp2048	8192	477.65	26.20
+halobox	1	tg128	8192	16.43	0.03
+halobox	1	pp2048	32768	593.46	2.54
+halobox	1	tg128	32768	15.54	1.02
+halobox	1	mtp_p1	512	16.02	0.752
+halobox	1	mtp_p2	512	12.93	0.779
+halobox	1	mtp_p3	337	8.40	0.491
+master	2	pp2048	0	291.61	0.88
+master	2	tg128	0	8.87	0.01
+master	2	pp2048	8192	377.77	0.20
+master	2	tg128	8192	16.42	0.01
+master	2	pp2048	32768	278.34	0.20
+master	2	tg128	32768	16.09	0.04
+master	2	mtp_p1	512	17.91	0.767
+master	2	mtp_p2	512	13.88	0.794
+master	2	mtp_p3	332	10.68	0.509
+halobox	2	pp2048	0	766.23	0.09
+halobox	2	tg128	0	15.19	2.57
+halobox	2	pp2048	8192	400.15	1.09
+halobox	2	tg128	8192	9.35	0.35
+halobox	2	pp2048	32768	367.01	0.80
+halobox	2	tg128	32768	15.93	0.56
+halobox	2	mtp_p1	512	14.37	0.752
+halobox	2	mtp_p2	512	11.57	0.779
+halobox	2	mtp_p3	337	9.01	0.491
+e86f02b	2	pp2048	0	446.02	0.19
+e86f02b	2	tg128	0	10.38	0.70
+e86f02b	2	pp2048	8192	332.99	62.86
+e86f02b	2	tg128	8192	9.49	0.07
+e86f02b	2	pp2048	32768	260.81	24.54
+e86f02b	2	tg128	32768	9.50	0.42
+e86f02b	2	mtp_p1	512	21.92	0.756
+e86f02b	2	mtp_p2	512	12.68	0.762
+e86f02b	2	mtp_p3	352	10.31	0.520

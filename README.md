@@ -66,6 +66,10 @@ Then `sudo update-grub && sudo reboot`.
 > **`amd_iommu=off` disables the NPU.** XDNA2 needs SVA, SVA needs the IOMMU. That is a
 > deliberate trade — the NPU path was evaluated and abandoned as not competitive. If you ever
 > want the NPU back, you are choosing it over 26% of your GPU throughput.
+>
+> **That trade may go away with Linux 7.4+.** AMD "PerfOpt" lets the iGPU skip IOMMU
+> translation while the IOMMU stays enabled, and this chip advertises it. Untested here; see
+> [AMD PerfOpt — keeping the IOMMU without the 26%](#amd-perfopt--keeping-the-iommu-without-the-26-2026-12-08-untested).
 
 **Verify after reboot — do not skip this:**
 
@@ -856,6 +860,68 @@ the exact harness that generated the numbers.
 
 Minor: the baseline is n=**11**, not 12, and the 489 figure is the `balanced` platform
 profile; the doc's own recommendation is `low-power` at **478**.
+
+---
+
+## AMD PerfOpt — keeping the IOMMU without the 26% (2026-12-08, untested)
+
+**Status: researched, and the hardware supports it. Not tested yet. It needs a kernel Ubuntu does not
+ship yet.** Nothing in the build sheet changes until it has been measured.
+
+**What it is.** "IOMMU Performance Optimization" (PerfOpt) lets an AMD **APU's** iGPU skip IOMMU
+address translation when it accesses system memory, while the IOMMU stays enabled for every other
+device. That translation is the +26% that `amd_iommu=off` buys back. The patch series was posted
+to amd-gfx and linux-iommu in Aug–Sep 2026, and Joerg Roedel applied it on 2026-09-24
+("Alright, this is now applied, thanks!"). Phoronix reports it was merged for **Linux 7.4**.
+
+**The catch: it only arms when the GPU is in an IOMMU *identity* domain**, i.e. `iommu=pt`. It
+does nothing with full DMA translation, and nothing with `amd_iommu=off`, because then there is
+no IOMMU at all. The patch is explicit that "arming PerfOpt trades IOMMU DMA containment for lower
+DMA latency" for the GPU.
+
+**This chip has the bit.** The firmware's ACPI IVRS table (`/sys/firmware/acpi/tables/IVRS`,
+root-only, OEM `LENOVO TP-R2X`) has a copy of the IOMMU's extended-feature register (EFR) in its
+type 0x11 and type 0x40 IVHD entries. Both copies read `EFR = 0x246577efa2254afa`, and bit 45,
+`PerfOptSup`, is **1**. The feature has been in AMD's IOMMU spec for years: the 890M is eligible,
+and only the driver is new.
+
+To decode it: the IVHD entries start at offset 48. In type 0x11 and 0x40 entries, the EFR image
+is the u64 at offset 24 of the entry. Check `(efr >> 45) & 1`. This reads the firmware's copy of
+the register. The live register can only be read with the IOMMU on, so the final confirmation is
+`dmesg`.
+
+**Reported effect.** These figures are other people's, not measured here:
+- A Tested-by on the patch: "without the patchset, GTT is 2x - 3x slower than VRAM, after this, the
+  latency gap is almost gone (within 10%)". The hardware was not named.
+- On a Legion Go 2 (Strix Point) with the IOMMU on: 20 fps with stutter, becoming 35–40 fps.
+- A secondary write-up claims llama.cpp gains "up to 18–23% on Ryzen laptops" and "nothing at all
+  if IOMMU is already off". I could not reach its Phoronix source.
+
+**What it would buy here.** Close to the `amd_iommu=off` throughput while keeping an IOMMU, and
+*possibly* the NPU back. The NPU part is **unverified**. AMD's Alex Deucher said in January 2026
+that amdxdna needs SVA and the IOMMU. One third-party project claims a June 2026 amdxdna fix
+("skip PASID tag in non-SVA mode") makes the NPU work under `iommu=pt`, but that commit could not
+be found upstream. With `iommu=pt`, DMA isolation for other devices is mostly gone as well. That
+is no worse than `amd_iommu=off` today.
+
+**To test, when a 7.4+ kernel is available** (on 2026-12-08 the newest packaged kernel was
+`7.3.0-oem`; HWE was 7.0):
+1. Boot 7.4+ with `iommu=pt` in place of `amd_iommu=off`, keeping the gttsize/ttm parameters.
+2. Confirm `dmesg | grep -i perfopt` shows `PerfOpt armed on IOMMU0`, and that it does not show
+   "failed to arm". The patch's v2 also had an `amdgpu.iommu_perfopt=` parameter (-1 auto, 0 off).
+   Reportedly it was moved into the IOMMU driver in 7.4-rc2, so check what the shipped kernel has.
+3. A/B against the current `amd_iommu=off` boot with `bench-qwen4.sh`. First fix or account for the
+   intermittent ~40% slowdowns seen on 2026-12-08 (`qwen4-ab-20261208.tsv`), or they will swamp the
+   result.
+4. Optionally: check whether `amdxdna` comes up (`/dev/accel/accel0` plus a FastFlowLM model in
+   Lemonade).
+
+Sources: v2 patch thread <https://ratatoskr.run/amd-gfx/2026/09/17528225/t> · v1 thread
+<https://ratatoskr.run/linux-iommu/2026/08/17481338/t> · Phoronix
+<https://www.phoronix.com/news/Linux-7.4-IOMMU>, <https://www.phoronix.com/news/AMD-PerfOpt-Linux-7.4>,
+<https://www.phoronix.com/news/AMD-PerfOpt-Tweaks-Linux-7.4> · amdxdna/SVA
+<https://lkml.org/lkml/2026/1/16/1416> · NPU-under-pt claim
+<https://github.com/noamsto/nix-amd-ai/blob/main/docs/tuning-tradeoffs.md>
 
 ---
 
