@@ -188,6 +188,25 @@ The prefill law is cross-checked against this repo's own UX number:
 **To find the real floor:** run the interleaved harness on an 8-CU 760M box (7640HS/8640HS) with
 DDR5-5600. If it matches llm3's ~23 t/s, the floor is ≤8 CUs.
 
+#### 8700G: what faster desktop DDR5 would buy (estimate)
+
+The 8700G's Radeon 780M is the same 12-CU `gfx1103` iGPU as llm3's, clocked at up to 2.9 GHz
+(llm3: ~2.8 GHz). Its memory is desktop AM5 DIMMs, so the bus can run faster than llm3's
+SODIMMs. Applying the ~0.255 t/s per GB/s slope to dual-channel DDR5:
+
+| memory | BW | TG estimate | GB/s per CU |
+|---|---|---|---|
+| DDR5-5600 (llm3 parity) | 89.6 GB/s | ~23 t/s | 7.5 |
+| DDR5-6400 | 102.4 GB/s | ~26 t/s | 8.5 |
+| DDR5-7200 (OC) | 115.2 GB/s | ~29 t/s | 9.6 |
+
+**Caveat: the faster rows assume 12 CUs can keep up with the extra bandwidth.** That is proven only
+at 89.6 GB/s (7.5 GB/s per CU, already the leanest compute-to-bandwidth ratio among the anchors).
+At 8.5–9.6 GB/s per CU the 780M could tip into being compute-limited or latency-limited, and fall
+below the line. Treat the DDR5-6400/7200 figures as an upper bound. Prefill would barely move: it
+is compute-bound, and the only gain is the ~4% clock bump. Never measured; run the interleaved
+harness on an 8700G at 5600 and at 6400+ before buying on the strength of this.
+
 ### Ryzen 9 7950X3D, CPU-only — ruled out
 
 **There is no usable GPU.** The 7950X3D's iGPU is 2 CU of RDNA 2 (`gfx1036`,
